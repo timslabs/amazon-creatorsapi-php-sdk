@@ -160,12 +160,26 @@ class DefaultApi
     }
 
     /**
+     * Factory for the OAuth2 token manager.
+     *
+     * Override in a subclass to plug in persistent token caching (e.g. Laravel Cache)
+     * without forking the rest of the SDK.
+     *
+     * @param OAuth2Config $oauthConfig OAuth2 configuration
+     * @return OAuth2TokenManager
+     */
+    protected function createTokenManager(OAuth2Config $oauthConfig): OAuth2TokenManager
+    {
+        return new OAuth2TokenManager($oauthConfig);
+    }
+
+    /**
      * Get or create OAuth2 token manager with lazy initialization and credential change detection
      *
      * @throws \InvalidArgumentException If OAuth2 configuration is missing
      * @return OAuth2TokenManager
      */
-    private function getOrCreateTokenManager(): OAuth2TokenManager
+    protected function getOrCreateTokenManager(): OAuth2TokenManager
     {
         // Get current configuration values
         $currentCredentialId = $this->config->getCredentialId();
@@ -195,7 +209,7 @@ class DefaultApi
                 $currentVersion,
                 $currentAuthEndpoint
             );
-            $this->tokenManager = new OAuth2TokenManager($oauthConfig);
+            $this->tokenManager = $this->createTokenManager($oauthConfig);
 
             // Cache current configuration values
             $this->cachedCredentialId = $currentCredentialId;
@@ -213,7 +227,7 @@ class DefaultApi
      * @param string $resourcePath The API resource path
      * @return array Array of headers
      */
-    private function buildAuthenticatedHeaders(string $resourcePath): array
+    protected function buildAuthenticatedHeaders(string $resourcePath): array
     {
         // Get OAuth2 token (creates/recreates token manager if needed)
         $token = $this->getOrCreateTokenManager()->getToken();

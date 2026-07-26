@@ -69,6 +69,22 @@ Replace placeholders in the sample files first:
 - [Creators API introduction](https://affiliate-program.amazon.com/creatorsapi/docs/en-us/introduction)
 - [Using SDK](https://affiliate-program.amazon.com/creatorsapi/docs/en-us/get-started/using-sdk)
 
+## Extending the token manager
+
+`DefaultApi` creates an in-memory `OAuth2TokenManager` by default. Subclasses can override `createTokenManager()` to plug in persistent caching (for example Laravel Cache) without forking the rest of the SDK:
+
+```php
+class CachedDefaultApi extends DefaultApi
+{
+    protected function createTokenManager(OAuth2Config $oauthConfig): OAuth2TokenManager
+    {
+        return new MyCachedTokenManager($oauthConfig);
+    }
+}
+```
+
+`getOrCreateTokenManager()` and `buildAuthenticatedHeaders()` are `protected` so subclasses can extend auth behavior when needed.
+
 ## Laravel
 
 For Laravel integration, see [`tims/laravel-paapi`](https://github.com/timslabs/laravel-paapi).
