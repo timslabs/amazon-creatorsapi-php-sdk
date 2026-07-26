@@ -1,0 +1,53 @@
+{
+    "name": "tims/amazon-creatorsapi-php-sdk",
+    "description": "Amazon Creators API official PHP SDK, packaged for Composer",
+    "type": "library",
+    "keywords": [
+        "amazon",
+        "creators-api",
+        "creatorsapi",
+        "associates",
+        "affiliate",
+        "paapi",
+        "sdk"
+    ],
+    "homepage": "https://github.com/timslabs/amazon-creatorsapi-php-sdk",
+    "license": "Apache-2.0",
+    "authors": [
+        {
+            "name": "Hitesh Varyani",
+            "email": "hiteshkv75@gmail.com",
+            "homepage": "https://github.com/timslabs"
+        }
+    ],
+    "require": {
+        "php": "^8.1",
+        "ext-curl": "*",
+        "ext-json": "*",
+        "ext-mbstring": "*",
+        "guzzlehttp/guzzle": "^7.3",
+        "guzzlehttp/psr7": "^1.7 || ^2.0"
+    },
+    "require-dev": {
+        "friendsofphp/php-cs-fixer": "^3.5",
+        "phpunit/phpunit": "^8.0 || ^9.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "Amazon\\CreatorsAPI\\v1\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Amazon\\CreatorsAPI\\v1\\Test\\": "test/"
+        }
+    },
+    "scripts": {
+        "test": "vendor/bin/phpunit --configuration phpunit.xml.dist"
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true,
+    "config": {
+        "sort-packages": true
+    }
+}
